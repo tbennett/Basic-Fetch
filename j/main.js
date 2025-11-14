@@ -66,3 +66,4 @@ fetch("houses.json")
         //Call once when the page loads
 
         setRandomBackgroundColor();
+        
