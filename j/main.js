@@ -10,12 +10,14 @@ fetch("houses.json")
     .then((response) => response.json())
     .then((data) => {
         //create a temp holder to append all the html generated inside the forEach iterator
-        let html = "";
+        let html = `<dl class="house-list">`;
 
         //the argument "house" passed to the arrow function
         //holds each item in the array in turn.
         data.forEach((house) => {
-            let family = house.members.join(" | ");
+        const membersList = house.members
+        .map((member) => `<li class="member">${member}</li>`)
+        .join("");
 
             // generate the html snippet for one array item
             //to be added to the "html" temp holder.
