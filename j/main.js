@@ -21,10 +21,20 @@ fetch("houses.json")
 
             // generate the html snippet for one array item
             //to be added to the "html" temp holder.
-            let objInfo = `<p class="house">${house.name}</p>
-        <p class="folks">${family}</p>`;
-            html += objInfo;
-        });
+             html += `
+        <div class="house-group">
+          <dt class="house-name">House ${house.name}</dt>
+          <dd class="house-members">
+            <ul class="member-list">
+              ${membersList}
+            </ul>
+          </dd>
+        </div>
+      `;
+    });
+
+    html += `</dl>`;
+
 
         //make a reference to the html container where
         //the info will be displayed.
@@ -33,3 +43,26 @@ fetch("houses.json")
     })
     .catch((err) => console.log("Oops!", err));
     //this only runs if there is an error during the above process
+
+
+    //Fetching random color from the COlor API and set page background
+
+    function setRandomBackgroundColor() {
+  fetch("https://www.thecolorapi.com/random")
+    .then((response) => response.json())
+    .then((colorData) => {
+        const hexColor = colorData.hex.value;
+
+        //Apply to the whole page background
+
+         document.body.style.backgroundColor = hexColor;
+
+         console.log("Random background color:", hexColor, colorData.name.value);
+        })
+
+            .catch((err) => console.log("Color API error:", err));
+        }
+
+        //Call once when the page loads
+
+        setRandomBackgroundColor();
