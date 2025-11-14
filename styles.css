@@ -1,0 +1,20 @@
+.house-list {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 1rem;
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.house-group {
+  margin-bottom: 1rem;
+}
+
+.house-name {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.member-list {
+  margin: 0.25rem 0 0.75rem;
+  padding-left: 1.25rem;
+}
